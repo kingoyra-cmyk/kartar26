@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal resmi Karang Taruna RW 07 — Direktori kepengurusan dan agenda kegiatan kepemudaan.">
+    <title>Karang Taruna · Direktori Anggota</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary:   '#8EACCD',
+                        'primary-dark': '#7A9BBD',
+                        secondary: '#93C5A1',
+                        accent:    '#F5C8A4',
+                        charcoal:  '#1E2B3C',
+                    },
+                    fontFamily: {
+                        heading: ['Outfit', 'sans-serif'],
+                        body:    ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="font-body bg-[#F2F5FA] text-charcoal min-h-screen bg-grid-pattern pb-16">
+
+<!-- ░░░ BACKGROUND BLOBS ░░░ -->
+<div class="blob-container" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░ NAVBAR ░░░░░░░░░░░░░░░░░░ -->
+<header class="glass-header sticky top-0 w-full z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+        <!-- Logo -->
+        <button onclick="switchTab('public-tab')" class="flex items-center gap-2.5 group">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-white font-extrabold text-sm shadow-md shadow-primary/25 group-hover:scale-105 transition-all duration-300">KT</div>
+            <div class="leading-tight">
+                <div class="text-sm font-extrabold tracking-tight text-charcoal font-heading">Karang Taruna RW 07</div>
+                <div class="text-[10px] font-semibold text-primary -mt-0.5">Organisasi Kepemudaan</div>
+            </div>
+        </button>
+
+        <!-- Nav Links -->
+        <nav class="flex items-center gap-6">
+            <button id="nav-home" class="nav-link active text-sm font-bold text-charcoal py-1" onclick="switchTab('public-tab')">Beranda</button>
+            <button id="nav-about" class="nav-link text-sm font-bold text-charcoal py-1" onclick="switchTab('about-tab')">Tentang Kami</button>
+            <button id="nav-admin" class="nav-link text-sm font-bold text-charcoal py-1 flex items-center gap-1.5" onclick="switchTab('admin-tab')">
+                Dashboard Admin
+                <span class="admin-only hidden w-2 h-2 rounded-full bg-green-400 shadow shadow-green-400/50"></span>
+            </button>
+
+            <!-- Admin info (only when logged in) -->
+            <div class="admin-only hidden items-center gap-2.5 pl-4 border-l border-black/10">
+                <div class="text-xs text-[#6B7A8D]">Hi, <span id="admin-username" class="font-bold text-charcoal"></span></div>
+                <button onclick="handleLogout()" class="px-3 py-1.5 rounded-lg text-[11px] font-bold text-red-500 bg-red-50 hover:bg-red-100 transition-all">Keluar</button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ░░░░░░░░░░░░░░░░░░ MAIN ░░░░░░░░░░░░░░░░░░ -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8">
+
+    <!-- ████████████ PUBLIC SECTION ████████████ -->
+    <section id="public-section" class="flex flex-col gap-8">
+
+        <!-- HERO -->
+        <div class="glass-card hero-gradient rounded-3xl p-8 md:p-10 relative overflow-hidden">
+            <!-- Background decoration -->
+            <div class="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-primary/10 to-transparent rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+            <div class="absolute bottom-0 left-24 w-40 h-40 bg-gradient-to-tr from-secondary/10 to-transparent rounded-full translate-y-1/2 pointer-events-none"></div>
+
+            <div class="relative flex flex-col md:flex-row md:items-center gap-6 md:gap-10">
+                <!-- Text -->
+                <div class="flex-1">
+                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-[11px] font-bold mb-4 border border-primary/20">
+                        <span class="pulse-dot"></span>
+                        Portal Aktif 2025 / 2026
+                    </div>
+                    <h1 class="font-heading text-3xl md:text-4xl font-extrabold text-charcoal mb-3 leading-tight">
+                        Direktori Anggota &<br>
+                        <span class="gradient-text">Agenda Kegiatan</span>
+                    </h1>
+                    <p class="text-sm text-[#6B7A8D] max-w-md leading-relaxed">
+                        Selamat datang di portal resmi Karang Taruna. Temukan direktori kepengurusan aktif dan jadwal program kerja di sini.
+                    </p>
+                </div>
+
+                <!-- Stats -->
+                <div class="flex flex-row md:flex-col gap-3">
+                    <div class="stat-badge rounded-2xl px-5 py-4 text-center min-w-[100px]">
+                        <div id="stat-member-count" class="font-heading text-2xl font-extrabold gradient-text">0</div>
+                        <div class="text-[11px] font-semibold text-[#6B7A8D] mt-0.5">Anggota Aktif</div>
+                    </div>
+                    <div class="stat-badge rounded-2xl px-5 py-4 text-center min-w-[100px]">
+                        <div id="stat-event-count" class="font-heading text-2xl font-extrabold gradient-text">0</div>
+                        <div class="text-[11px] font-semibold text-[#6B7A8D] mt-0.5">Event Mendatang</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTENT GRID -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+            <!-- LEFT: Search + Members (2/3 width) -->
+            <div class="lg:col-span-2 flex flex-col gap-6">
+
+                <!-- Search & Filter Bar -->
+                <div class="glass-card rounded-2xl p-5">
+                    <!-- Search -->
+                    <div class="relative mb-4">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-[#A0AEC0] pointer-events-none">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </span>
+                        <input id="search-input" type="text" placeholder="Cari nama anggota..." class="form-input w-full pl-11 pr-4 py-2.5 text-sm">
+                    </div>
+                    <!-- Division Filter Pills -->
+                    <div id="division-filters" class="flex gap-2 overflow-x-auto pb-1" style="scrollbar-width:none"></div>
+                </div>
+
+                <!-- Member Cards Grid -->
+                <div id="member-list-container" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                    <!-- Populated dynamically -->
+                </div>
+            </div>
+
+            <!-- RIGHT: Events Sidebar (1/3 width) -->
+            <div class="lg:col-span-1">
+                <div class="glass-card rounded-2xl p-6 sticky top-24">
+                    <!-- Section header -->
+                    <div class="flex items-center justify-between mb-5">
+                        <h2 class="font-heading text-base font-extrabold text-charcoal flex items-center gap-2">
+                            <span class="pulse-dot"></span>
+                            Event Mendatang
+                        </h2>
+                        <span id="event-count-badge" class="text-[11px] font-bold bg-secondary/15 text-green-700 px-2.5 py-0.5 rounded-full border border-secondary/25">0 Agenda</span>
+                    </div>
+                    <div id="event-list-container" class="flex flex-col gap-4">
+                        <!-- Populated dynamically -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ████████████ ABOUT / TENTANG KAMI SECTION ████████████ -->
+    <section id="about-section" class="hidden animate-fade-in">
+        <div class="flex flex-col gap-8">
+
+            <!-- Hero About -->
+            <div class="glass-card hero-gradient rounded-3xl p-8 md:p-10 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-secondary/10 to-transparent rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none"></div>
+                <div class="absolute bottom-0 left-24 w-40 h-40 bg-gradient-to-tr from-primary/10 to-transparent rounded-full translate-y-1/2 pointer-events-none"></div>
+                <div class="relative flex flex-col md:flex-row items-center md:items-start gap-8">
+                    <!-- Logo / Icon -->
+                    <div class="flex-shrink-0 w-24 h-24 rounded-3xl bg-gradient-to-br from-primary via-primary-dark to-secondary flex items-center justify-center text-white font-extrabold text-3xl shadow-xl shadow-primary/30 font-heading">KT</div>
+                    <!-- Text -->
+                    <div class="flex-1 text-center md:text-left">
+                        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary/10 text-green-700 text-[11px] font-bold mb-3 border border-secondary/25">
+                            <span class="pulse-dot"></span> Organisasi Aktif
+                        </div>
+                        <h2 id="about-org-name" class="font-heading text-3xl md:text-4xl font-extrabold text-charcoal mb-3 leading-tight">Karang Taruna RW 07</h2>
+                        <p id="about-org-desc" class="text-sm text-[#6B7A8D] leading-relaxed max-w-2xl">Organisasi kepemudaan yang aktif dalam kegiatan sosial, budaya, dan pemberdayaan masyarakat.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media Cards -->
+            <div>
+                <h3 class="font-heading text-xl font-extrabold text-charcoal mb-5">Temukan Kami di Sosial Media</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="social-cards-container">
+
+                    <!-- Instagram Card -->
+                    <a id="card-instagram" href="#" target="_blank" rel="noopener noreferrer"
+                       class="social-card group glass-card rounded-2xl p-6 flex flex-col items-center gap-3 text-center border border-white/60 hover:border-pink-200 transition-all duration-300 cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold text-charcoal font-heading">Instagram</div>
+                            <div id="about-instagram-username" class="text-xs text-slate-500 mt-0.5">@karangtaruna_rw07</div>
+                        </div>
+                        <div class="text-[10px] font-bold text-pink-500 bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-100 group-hover:bg-pink-100 transition-colors">Kunjungi ↗</div>
+                    </a>
+
+                    <!-- TikTok Card -->
+                    <a id="card-tiktok" href="#" target="_blank" rel="noopener noreferrer"
+                       class="social-card group glass-card rounded-2xl p-6 flex flex-col items-center gap-3 text-center border border-white/60 hover:border-slate-300 transition-all duration-300 cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#010101] to-[#69C9D0] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.02a8.19 8.19 0 004.79 1.52V7.09a4.85 4.85 0 01-1.02-.4z"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold text-charcoal font-heading">TikTok</div>
+                            <div id="about-tiktok-username" class="text-xs text-slate-500 mt-0.5">@karangtaruna.rw07</div>
+                        </div>
+                        <div class="text-[10px] font-bold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full border border-slate-200 group-hover:bg-slate-200 transition-colors">Kunjungi ↗</div>
+                    </a>
+
+                    <!-- WhatsApp Card -->
+                    <a id="card-whatsapp" href="#" target="_blank" rel="noopener noreferrer"
+                       class="social-card group glass-card rounded-2xl p-6 flex flex-col items-center gap-3 text-center border border-white/60 hover:border-green-200 transition-all duration-300 cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#25D366] to-[#128C7E] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold text-charcoal font-heading">WhatsApp</div>
+                            <div id="about-whatsapp-number" class="text-xs text-slate-500 mt-0.5">Hubungi Kami</div>
+                        </div>
+                        <div class="text-[10px] font-bold text-green-600 bg-green-50 px-2.5 py-0.5 rounded-full border border-green-100 group-hover:bg-green-100 transition-colors">Chat ↗</div>
+                    </a>
+
+                    <!-- YouTube Card -->
+                    <a id="card-youtube" href="#" target="_blank" rel="noopener noreferrer"
+                       class="social-card group glass-card rounded-2xl p-6 flex flex-col items-center gap-3 text-center border border-white/60 hover:border-red-200 transition-all duration-300 cursor-pointer">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#FF0000] to-[#CC0000] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
+                            <svg class="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                        </div>
+                        <div>
+                            <div class="text-sm font-extrabold text-charcoal font-heading">YouTube</div>
+                            <div class="text-xs text-slate-500 mt-0.5">Tonton Video Kami</div>
+                        </div>
+                        <div class="text-[10px] font-bold text-red-500 bg-red-50 px-2.5 py-0.5 rounded-full border border-red-100 group-hover:bg-red-100 transition-colors">Tonton ↗</div>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Visi & Misi -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Visi -->
+                <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-col gap-4 border border-white/60">
+                    <h3 class="font-heading text-lg font-extrabold text-charcoal flex items-center gap-2.5">
+                        <span class="p-2 rounded-xl bg-primary/15 text-primary flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        </span>
+                        Visi Kami
+                    </h3>
+                    <p id="about-org-visi" class="text-sm text-slate-600 leading-relaxed font-medium">Mewujudkan pemuda-pemudi RW 07 yang bertakwa, berkarakter, kreatif, mandiri, dan aktif berkontribusi dalam pembangunan masyarakat secara inklusif.</p>
+                </div>
+                <!-- Misi -->
+                <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-col gap-4 border border-white/60">
+                    <h3 class="font-heading text-lg font-extrabold text-charcoal flex items-center gap-2.5">
+                        <span class="p-2 rounded-xl bg-secondary/15 text-green-700 flex items-center justify-center">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+                        </span>
+                        Misi Kami
+                    </h3>
+                    <ul id="about-org-misi" class="text-sm text-slate-600 space-y-2.5 list-none pl-0">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Sejarah & Nilai Utama -->
+            <div class="glass-card rounded-3xl p-6 md:p-8 border border-white/60">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Sejarah -->
+                    <div class="lg:col-span-2 flex flex-col gap-3">
+                        <h3 class="font-heading text-lg font-extrabold text-charcoal">Sejarah Karang Taruna RW 07</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Berdiri sejak tahun 2012, Karang Taruna RW 07 telah menjadi wadah utama bagi pemuda-pemudi di wilayah kami untuk berkumpul, berdiskusi, dan merealisasikan ide-ide kreatif demi kesejahteraan sosial warga. Kami percaya bahwa pemuda adalah mesin penggerak utama perubahan di masyarakat.
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Melalui bimbingan para tokoh masyarakat dan sinergi dengan pengurus RW dan RT, kami terus berkomitmen untuk menghadirkan program-program kepemudaan yang edukatif, produktif, dan berdampak nyata bagi seluruh lapisan warga RW 07.
+                        </p>
+                    </div>
+                    <!-- Nilai Utama (Core Values) -->
+                    <div class="flex flex-col gap-4">
+                        <h3 class="font-heading text-lg font-extrabold text-charcoal">Nilai-Nilai Kami</h3>
+                        <div class="flex flex-col gap-3">
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-orange-100 flex items-center justify-center text-orange-500 font-extrabold text-xs flex-shrink-0">K</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-charcoal">Kolaboratif</h4>
+                                    <p class="text-[11px] text-slate-500">Bekerja sama lintas RT dan organisasi sektoral.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-indigo-100 flex items-center justify-center text-indigo-500 font-extrabold text-xs flex-shrink-0">I</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-charcoal">Inovatif</h4>
+                                    <p class="text-[11px] text-slate-500">Selalu mencari cara baru yang lebih efektif dan kreatif.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <div class="w-8 h-8 rounded-lg bg-green-100 flex items-center justify-center text-green-500 font-extrabold text-xs flex-shrink-0">P</div>
+                                <div>
+                                    <h4 class="text-xs font-bold text-charcoal">Peduli</h4>
+                                    <p class="text-[11px] text-slate-500">Peka terhadap masalah sosial di lingkungan sekitar.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sekretariat & Hubungi Kami -->
+            <div class="glass-card rounded-3xl p-6 md:p-8 border border-white/60">
+                <h3 class="font-heading text-lg font-extrabold text-charcoal mb-5">Sekretariat & Hubungi Kami</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Alamat -->
+                    <div class="flex flex-col gap-4">
+                        <div class="flex gap-3 items-start">
+                            <span class="p-2.5 rounded-xl bg-orange-50 text-orange-600 flex-shrink-0 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </span>
+                            <div>
+                                <h4 class="text-sm font-extrabold text-charcoal">Alamat Sekretariat</h4>
+                                <p id="about-org-address" class="text-xs text-slate-500 mt-1 leading-relaxed">Sekretariat Bersama RW 07, Jl. Pemuda Lestari No. 12, Kota Surabaya</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-3 items-start">
+                            <span class="p-2.5 rounded-xl bg-blue-50 text-blue-600 flex-shrink-0 flex items-center justify-center">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </span>
+                            <div>
+                                <h4 class="text-sm font-extrabold text-charcoal">Jam Layanan</h4>
+                                <p class="text-xs text-slate-500 mt-1">Sabtu - Minggu: 09.00 - 17.00 WIB</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Peta / Ilustrasi Interaktif -->
+                    <div class="w-full h-44 rounded-2xl bg-gradient-to-tr from-primary/10 via-secondary/10 to-accent/10 border border-black/5 flex flex-col items-center justify-center text-center p-5 relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-primary/10 rounded-full blur-xl pointer-events-none"></div>
+                        <svg class="w-10 h-10 text-primary mb-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                        <h4 class="text-xs font-bold text-charcoal mb-1">Sekretariat Terdaftar</h4>
+                        <p class="text-[10px] text-slate-400 max-w-xs mb-3">Wilayah administrasi kelurahan setempat, RW 07.</p>
+                        <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn-primary px-4 py-1.5 rounded-lg text-[10px] font-bold">Buka Google Maps</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ████████████ ADMIN SECTION ████████████ -->
+    <section id="admin-section" class="hidden animate-fade-in">
+        <div class="glass-card rounded-3xl p-6 md:p-8">
+
+            <!-- Admin Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-black/5 mb-6">
+                <div>
+                    <h2 class="font-heading text-2xl font-extrabold text-charcoal">Dashboard Manajemen</h2>
+                    <p class="text-sm text-[#6B7A8D] mt-0.5">Kelola direktori keanggotaan dan agenda Karang Taruna.</p>
+                </div>
+                <!-- Sub-tab Toggle -->
+                <div class="flex gap-1 p-1 bg-black/5 rounded-xl self-start md:self-center flex-wrap">
+                    <button id="btn-admin-subtab-members" class="admin-subtab-btn active" onclick="switchAdminSubTab('members')">
+                        👥 Kelola Anggota
+                    </button>
+                    <button id="btn-admin-subtab-events" class="admin-subtab-btn" onclick="switchAdminSubTab('events')">
+                        📅 Kelola Event
+                    </button>
+                    <button id="btn-admin-subtab-users" class="admin-subtab-btn admin-only-feature hidden" onclick="switchAdminSubTab('users')">
+                        🔑 Kelola User
+                    </button>
+                    <button id="btn-admin-subtab-settings" class="admin-subtab-btn" onclick="switchAdminSubTab('settings')">
+                        ⚙️ Pengaturan
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sub-section: MEMBERS -->
+            <div id="admin-members-subsection" class="flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-heading font-bold text-charcoal">Daftar Anggota Terdaftar</h3>
+                    <button onclick="showModal('add-member-modal')" class="btn-primary px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                        Tambah Anggota
+                    </button>
+                </div>
+                <div class="overflow-x-auto rounded-2xl border border-black/5">
+                    <table class="min-w-full">
+                        <thead class="bg-black/[0.03]">
+                            <tr>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Anggota</th>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">NIM / NIK</th>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Divisi</th>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Jabatan</th>
+                                <th class="px-5 py-3.5 text-right text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-members-table-body" class="divide-y divide-black/[0.04]">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-section: EVENTS -->
+            <div id="admin-events-subsection" class="hidden flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-heading font-bold text-charcoal">Daftar Agenda & Event</h3>
+                    <button onclick="showModal('add-event-modal')" class="btn-primary px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                        Tambah Event
+                    </button>
+                </div>
+                <div class="overflow-x-auto rounded-2xl border border-black/5">
+                    <table class="min-w-full">
+                        <thead class="bg-black/[0.03]">
+                            <tr>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Nama Event</th>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Tanggal</th>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Tempat</th>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Deskripsi</th>
+                                <th class="px-5 py-3.5 text-right text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-events-table-body" class="divide-y divide-black/[0.04]">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-section: USERS (Admin Only) -->
+            <div id="admin-users-subsection" class="hidden flex flex-col gap-4">
+                <div class="flex items-center justify-between">
+                    <h3 class="font-heading font-bold text-charcoal">Daftar Pengguna / Admin</h3>
+                    <button onclick="showModal('add-user-modal')" class="btn-primary px-4 py-2 rounded-xl text-xs flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4"/></svg>
+                        Tambah User
+                    </button>
+                </div>
+                <div class="overflow-x-auto rounded-2xl border border-black/5">
+                    <table class="min-w-full">
+                        <thead class="bg-black/[0.03]">
+                            <tr>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Username</th>
+                                <th class="px-5 py-3.5 text-left text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Role / Hak Akses</th>
+                                <th class="px-5 py-3.5 text-right text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="admin-users-table-body" class="divide-y divide-black/[0.04]">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Sub-section: SETTINGS (Pengaturan) -->
+            <div id="admin-settings-subsection" class="hidden flex flex-col gap-6">
+                <div>
+                    <h3 class="font-heading font-bold text-charcoal">Pengaturan Organisasi & Sosial Media</h3>
+                    <p class="text-xs text-[#6B7A8D] mt-0.5">Konfigurasi informasi organisasi dan tautan sosial media yang tampil di halaman "Tentang Kami".</p>
+                </div>
+                <form id="settings-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Informasi Organisasi -->
+                    <div class="col-span-full">
+                        <div class="text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest mb-3 pb-2 border-b border-black/5">Informasi Organisasi</div>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Nama Organisasi</label>
+                        <input type="text" id="setting-org-name" placeholder="Karang Taruna RW 07" class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Deskripsi Singkat</label>
+                        <input type="text" id="setting-org-description" placeholder="Deskripsi singkat organisasi..." class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div class="col-span-full">
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Visi Organisasi</label>
+                        <textarea id="setting-org-visi" placeholder="Tuliskan visi Karang Taruna..." class="form-input w-full px-4 py-2.5 text-sm h-20 resize-y"></textarea>
+                    </div>
+                    <div class="col-span-full">
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Misi Organisasi (Tulis per baris)</label>
+                        <textarea id="setting-org-misi" placeholder="Tuliskan misi Karang Taruna, satu misi per baris..." class="form-input w-full px-4 py-2.5 text-sm h-28 resize-y"></textarea>
+                    </div>
+                    <div class="col-span-full">
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Alamat Sekretariat</label>
+                        <input type="text" id="setting-org-address" placeholder="Tuliskan alamat lengkap sekretariat..." class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+
+                    <!-- Instagram -->
+                    <div class="col-span-full">
+                        <div class="text-[10px] font-extrabold text-[#6B7A8D] uppercase tracking-widest mb-3 mt-2 pb-2 border-b border-black/5">Sosial Media</div>
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">
+                            <span class="inline-flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-pink-500" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                                Instagram — URL Profil
+                            </span>
+                        </label>
+                        <input type="url" id="setting-instagram-url" placeholder="https://instagram.com/username" class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Instagram — Nama Tampilan</label>
+                        <input type="text" id="setting-instagram-username" placeholder="@karangtaruna_rw07" class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">
+                            <span class="inline-flex items-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-slate-700" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V9.02a8.19 8.19 0 004.79 1.52V7.09a4.85 4.85 0 01-1.02-.4z"/></svg>
+                                TikTok — URL Profil
+                            </span>
+                        </label>
+                        <input type="url" id="setting-tiktok-url" placeholder="https://tiktok.com/@username" class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">TikTok — Nama Tampilan</label>
+                        <input type="text" id="setting-tiktok-username" placeholder="@karangtaruna.rw07" class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">WhatsApp — Nomor (format: 628xxx)</label>
+                        <input type="text" id="setting-whatsapp-number" placeholder="628123456789" class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">YouTube — URL Channel</label>
+                        <input type="url" id="setting-youtube-url" placeholder="https://youtube.com/@channelname" class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Facebook — URL Halaman</label>
+                        <input type="url" id="setting-facebook-url" placeholder="https://facebook.com/pagename" class="form-input w-full px-4 py-2.5 text-sm">
+                    </div>
+                    <!-- Save Button -->
+                    <div class="col-span-full flex justify-end pt-2">
+                        <button type="submit" class="btn-primary px-8 py-2.5 rounded-xl text-sm flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                            Simpan Pengaturan
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+</main>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░ MODAL: LOGIN ░░░░░░░░░░░░░░░░░░ -->
+<div id="login-modal" class="fixed inset-0 bg-charcoal/30 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-8 relative shadow-2xl">
+        <button onclick="hideModal('login-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-[#6B7A8D] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <!-- Icon -->
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-secondary flex items-center justify-center mx-auto mb-5 shadow-lg shadow-primary/30">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+        </div>
+        <h3 class="font-heading text-xl font-extrabold text-charcoal text-center mb-1">Login Administrator</h3>
+        <p class="text-xs text-[#6B7A8D] text-center mb-6">Masukkan kredensial admin Anda untuk mengakses dasbor.</p>
+
+        <form id="login-form" class="flex flex-col gap-4">
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Username</label>
+                <input id="login-username-input" type="text" name="username" required autocomplete="username" placeholder="admin" class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Password</label>
+                <input id="login-password-input" type="password" name="password" required autocomplete="current-password" placeholder="••••••••" class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <!-- Ingat Sandi -->
+            <div class="flex items-center justify-between">
+                <label class="flex items-center gap-2 cursor-pointer select-none">
+                    <input type="checkbox" id="remember-me-checkbox" class="w-4 h-4 rounded accent-primary cursor-pointer">
+                    <span class="text-xs font-semibold text-[#6B7A8D]">Ingat Sandi</span>
+                </label>
+                <span class="text-[10px] text-slate-400">Data tersimpan di browser</span>
+            </div>
+            <button type="submit" class="btn-primary w-full py-3 mt-1 rounded-xl text-sm">Masuk ke Dashboard</button>
+        </form>
+    </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░ MODAL: TAMBAH ANGGOTA ░░░░░░░░░░░░░░░░░░ -->
+<div id="add-member-modal" class="fixed inset-0 bg-charcoal/30 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-xl rounded-3xl p-8 relative my-8 shadow-2xl">
+        <button onclick="hideModal('add-member-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-[#6B7A8D] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <h3 class="font-heading text-xl font-extrabold text-charcoal mb-1">Tambah Anggota Baru</h3>
+        <p class="text-xs text-[#6B7A8D] mb-6">Lengkapi formulir berikut untuk menambahkan anggota kepengurusan.</p>
+
+        <form id="add-member-form" class="grid grid-cols-2 gap-5" enctype="multipart/form-data">
+            <!-- Photo Upload -->
+            <div class="col-span-2">
+                <label class="text-xs font-bold text-[#4A5568] block mb-2">Foto Profil <span class="text-red-400">*</span></label>
+                <div class="file-upload-area relative flex flex-col items-center justify-center gap-2 py-7">
+                    <input type="file" id="member-foto-input" name="foto" required class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                    <img id="member-foto-preview" src="" alt="Preview" class="w-20 h-20 rounded-full object-cover hidden border-2 border-white shadow-md">
+                    <div id="member-foto-placeholder" class="flex flex-col items-center gap-1 text-[#A0AEC0]">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        <span class="text-xs font-semibold text-[#6B7A8D]">Klik atau seret foto profil</span>
+                        <span class="text-[10px] text-[#A0AEC0]">PNG, JPG, JPEG — maks. 2MB</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Nama Lengkap <span class="text-red-400">*</span></label>
+                <input type="text" name="nama" required placeholder="Contoh: Aryo Syarif" class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">NIM / NIK <span class="text-red-400">*</span></label>
+                <input type="text" name="nik_nim" required placeholder="Masukkan NIM/NIK" class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Divisi <span class="text-red-400">*</span></label>
+                <select id="member-divisi-select" name="divisi" required class="form-input w-full px-4 py-2.5 text-sm"></select>
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Jabatan <span class="text-red-400">*</span></label>
+                <input type="text" name="jabatan" required placeholder="Ketua, Sekretaris, dll." class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div class="col-span-2 flex justify-end gap-3 pt-2">
+                <button type="button" onclick="hideModal('add-member-modal')" class="px-5 py-2.5 rounded-xl border border-black/10 text-sm font-semibold hover:bg-black/5 transition-all text-[#6B7A8D]">Batal</button>
+                <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm">Simpan Anggota</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░ MODAL: EDIT ANGGOTA ░░░░░░░░░░░░░░░░░░ -->
+<div id="edit-member-modal" class="fixed inset-0 bg-charcoal/30 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-xl rounded-3xl p-8 relative my-8 shadow-2xl">
+        <button onclick="hideModal('edit-member-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-[#6B7A8D] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <h3 class="font-heading text-xl font-extrabold text-charcoal mb-1">Edit Data Anggota</h3>
+        <p class="text-xs text-[#6B7A8D] mb-6">Perbarui informasi anggota kepengurusan berikut.</p>
+
+        <form id="edit-member-form" class="grid grid-cols-2 gap-5" enctype="multipart/form-data">
+            <!-- Photo Upload -->
+            <div class="col-span-2">
+                <label class="text-xs font-bold text-[#4A5568] block mb-2">Foto Profil <span class="text-[#A0AEC0] font-normal">(Kosongkan jika tidak ingin diubah)</span></label>
+                <div class="file-upload-area relative flex flex-col items-center justify-center gap-2 py-7">
+                    <input type="file" id="edit-member-foto-input" name="foto" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                    <img id="edit-member-foto-preview" src="" alt="Preview" class="w-20 h-20 rounded-full object-cover hidden border-2 border-white shadow-md">
+                    <div id="edit-member-foto-placeholder" class="flex flex-col items-center gap-1 text-[#A0AEC0]">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                        <span class="text-xs font-semibold text-[#6B7A8D]">Klik untuk ganti foto</span>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Nama Lengkap <span class="text-red-400">*</span></label>
+                <input type="text" id="edit-member-nama" name="nama" required class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">NIM / NIK <span class="text-red-400">*</span></label>
+                <input type="text" id="edit-member-nik_nim" name="nik_nim" required class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Divisi <span class="text-red-400">*</span></label>
+                <select id="edit-member-divisi-select" name="divisi" required class="form-input w-full px-4 py-2.5 text-sm"></select>
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Jabatan <span class="text-red-400">*</span></label>
+                <input type="text" id="edit-member-jabatan" name="jabatan" required class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div class="col-span-2 flex justify-end gap-3 pt-2">
+                <button type="button" onclick="hideModal('edit-member-modal')" class="px-5 py-2.5 rounded-xl border border-black/10 text-sm font-semibold hover:bg-black/5 transition-all text-[#6B7A8D]">Batal</button>
+                <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm">Perbarui Data</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░ MODAL: TAMBAH EVENT ░░░░░░░░░░░░░░░░░░ -->
+<div id="add-event-modal" class="fixed inset-0 bg-charcoal/30 backdrop-blur-md z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <div class="glass-card w-full max-w-xl rounded-3xl p-8 relative my-8 shadow-2xl">
+        <button onclick="hideModal('add-event-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-[#6B7A8D] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <h3 class="font-heading text-xl font-extrabold text-charcoal mb-1">Tambah Event Baru</h3>
+        <p class="text-xs text-[#6B7A8D] mb-6">Tambahkan agenda atau program kerja Karang Taruna baru.</p>
+
+        <form id="add-event-form" class="grid grid-cols-2 gap-5" enctype="multipart/form-data">
+            <!-- Poster Upload -->
+            <div class="col-span-2">
+                <label class="text-xs font-bold text-[#4A5568] block mb-2">Poster Event <span class="text-[#A0AEC0] font-normal">(opsional)</span></label>
+                <div class="file-upload-area relative flex flex-col items-center justify-center gap-2 py-7">
+                    <input type="file" id="event-poster-input" name="poster" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                    <img id="event-poster-preview" src="" alt="Preview" class="w-full max-h-28 object-cover rounded-xl hidden border border-white/50 shadow">
+                    <div id="event-poster-placeholder" class="flex flex-col items-center gap-1 text-[#A0AEC0]">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span class="text-xs font-semibold text-[#6B7A8D]">Klik atau seret poster/gambar</span>
+                        <span class="text-[10px] text-[#A0AEC0]">PNG, JPG, JPEG — maks. 2MB</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-span-2">
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Nama Event / Kegiatan <span class="text-red-400">*</span></label>
+                <input type="text" name="nama_event" required placeholder="Contoh: Rapat Kerja, Kerja Bakti" class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Tanggal Pelaksanaan <span class="text-red-400">*</span></label>
+                <input type="date" name="tanggal" required class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Tempat / Lokasi <span class="text-red-400">*</span></label>
+                <input type="text" name="lokasi" required placeholder="Balai Desa, Gedung Serbaguna" class="form-input w-full px-4 py-2.5 text-sm">
+            </div>
+            <div class="col-span-2">
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Deskripsi Singkat <span class="text-red-400">*</span></label>
+                <textarea name="deskripsi" required rows="3" placeholder="Jelaskan perihal kegiatan ini secara singkat..." class="form-input w-full px-4 py-2.5 text-sm resize-none"></textarea>
+            </div>
+            <div class="col-span-2 flex justify-end gap-3 pt-2">
+                <button type="button" onclick="hideModal('add-event-modal')" class="px-5 py-2.5 rounded-xl border border-black/10 text-sm font-semibold hover:bg-black/5 transition-all text-[#6B7A8D]">Batal</button>
+                <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm">Simpan Event</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░ MODAL: TAMBAH USER ░░░░░░░░░░░░░░░░░░ -->
+<div id="add-user-modal" class="fixed inset-0 bg-charcoal/30 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-md rounded-3xl p-8 relative shadow-2xl">
+        <button onclick="hideModal('add-user-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-black/10 flex items-center justify-center text-[#6B7A8D] transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <h3 class="font-heading text-xl font-extrabold text-charcoal mb-1">Tambah User Baru</h3>
+        <p class="text-xs text-[#6B7A8D] mb-6">Buat akun akses login baru untuk admin atau moderator.</p>
+
+        <form id="add-user-form" class="flex flex-col gap-4">
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Username <span class="text-red-400">*</span></label>
+                <input type="text" name="username" required placeholder="Contoh: aryo_mod" class="form-input w-full px-4 py-2.5 text-sm animate-none">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Password <span class="text-red-400">*</span></label>
+                <input type="password" name="password" required placeholder="Minimal 6 karakter" class="form-input w-full px-4 py-2.5 text-sm animate-none">
+            </div>
+            <div>
+                <label class="text-xs font-bold text-[#4A5568] block mb-1.5">Role / Hak Akses <span class="text-red-400">*</span></label>
+                <select name="role" required class="form-input w-full px-4 py-2.5 text-sm">
+                    <option value="moderator" selected>Moderator (Bisa kelola event & tambah anggota, tidak bisa hapus anggota)</option>
+                    <option value="admin">Admin (Akses penuh ke semua fitur & kelola user)</option>
+                </select>
+            </div>
+            <div class="flex justify-end gap-3 pt-2">
+                <button type="button" onclick="hideModal('add-user-modal')" class="px-5 py-2.5 rounded-xl border border-black/10 text-sm font-semibold hover:bg-black/5 transition-all text-[#6B7A8D]">Batal</button>
+                <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-sm">Simpan User</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░ MODAL: KONFIRMASI HAPUS ░░░░░░░░░░░░░░░░░░ -->
+<div id="delete-confirm-modal" class="fixed inset-0 bg-charcoal/30 backdrop-blur-md z-50 hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-sm rounded-3xl p-7 text-center shadow-2xl">
+        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-red-100 to-red-50 flex items-center justify-center mx-auto mb-4 border border-red-100">
+            <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+        </div>
+        <h3 id="delete-confirm-title" class="font-heading text-lg font-extrabold text-charcoal mb-2">Hapus Data?</h3>
+        <p id="delete-confirm-desc" class="text-xs text-[#6B7A8D] leading-relaxed mb-6 max-w-xs mx-auto">Tindakan ini bersifat permanen dan tidak dapat dibatalkan.</p>
+        <div class="flex gap-3">
+            <button onclick="hideModal('delete-confirm-modal')" class="flex-1 px-4 py-2.5 rounded-xl border border-black/10 text-sm font-semibold hover:bg-black/5 transition-all text-[#6B7A8D]">Batal</button>
+            <button id="confirm-delete-btn" class="flex-1 btn-danger px-4 py-2.5 rounded-xl text-sm">Ya, Hapus</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ░░░░░░░░░░░░░░░░░░ TOAST CONTAINER ░░░░░░░░░░░░░░░░░░ -->
+<div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2.5 max-w-xs w-full" aria-live="polite"></div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>
